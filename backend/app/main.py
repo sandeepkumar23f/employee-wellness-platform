@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
-from app.api.v1 import auth, super_admin, attendance, leaves, permissions, wellness
+from app.api.v1 import auth, super_admin, attendance, leaves, permissions, wellness, awards
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -22,6 +22,7 @@ app.include_router(attendance.router, prefix=settings.API_V1_STR)
 app.include_router(leaves.router, prefix=settings.API_V1_STR)
 app.include_router(permissions.router, prefix=settings.API_V1_STR)
 app.include_router(wellness.router, prefix=settings.API_V1_STR)
+app.include_router(awards.router, prefix=settings.API_V1_STR)
 
 
 @app.get("/health", tags=["System"])
