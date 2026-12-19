@@ -138,8 +138,7 @@ export default function Dashboard() {
   const getLeaveTypeName = (id) =>
     leaveTypes.find((t) => t.id === id)?.name || "Leave";
 
-  const getTierName = (id) =>
-    tiers.find((t) => t.id === id)?.name || "Award";
+  const getTierName = (id) => tiers.find((t) => t.id === id)?.name || "Award";
 
   const tabs = [
     { id: "wellness", label: "Wellness", icon: HeartPulse },
@@ -147,7 +146,9 @@ export default function Dashboard() {
     { id: "leaves", label: "Leaves", icon: CalendarDays },
     { id: "permissions", label: "Permissions", icon: Timer },
     { id: "awards", label: "Awards", icon: Award },
-    ...(isHR ? [{ id: "hr", label: "HR Approvals", icon: ClipboardCheck }] : []),
+    ...(isHR
+      ? [{ id: "hr", label: "HR Approvals", icon: ClipboardCheck }]
+      : []),
   ];
 
   return (
@@ -160,9 +161,7 @@ export default function Dashboard() {
           </h1>
           <p className="text-xs text-slate-500">
             {user?.full_name || user?.email} ·{" "}
-            <span className="capitalize">
-              {user?.role?.replace("_", " ")}
-            </span>
+            <span className="capitalize">{user?.role?.replace("_", " ")}</span>
           </p>
         </div>
         <button
@@ -269,12 +268,12 @@ export default function Dashboard() {
                           className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white"
                         >
                           <option value="steps">Steps</option>
-                          <option value="sleep">Sleep</option>
-                          <option value="water">Water</option>
-                          <option value="workout">Workout</option>
-                          <option value="breakfast">Breakfast</option>
-                          <option value="lunch">Lunch</option>
-                          <option value="dinner">Dinner</option>
+                          <option value="sleep_hours">Sleep (hours)</option>
+                          <option value="water_ml">Water (ml)</option>
+                          <option value="workout_kcal">Workout (kcal)</option>
+                          <option value="meal_breakfast">Breakfast</option>
+                          <option value="meal_lunch">Lunch</option>
+                          <option value="meal_dinner">Dinner</option>
                         </select>
                       </div>
                     </div>
@@ -517,8 +516,8 @@ export default function Dashboard() {
                                 r.status === "approved"
                                   ? "bg-emerald-50 text-emerald-700"
                                   : r.status === "rejected"
-                                  ? "bg-red-50 text-red-700"
-                                  : "bg-amber-50 text-amber-700"
+                                    ? "bg-red-50 text-red-700"
+                                    : "bg-amber-50 text-amber-700"
                               }`}
                             >
                               {r.status}
