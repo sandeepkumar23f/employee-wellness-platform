@@ -3,14 +3,18 @@ import {
   Award,
   CalendarDays,
   ClipboardCheck,
+  Clock,
   HeartPulse,
   LogOut,
+  Timer,
   Trophy,
 } from "lucide-react";
 import api from "../api/client";
 import { useAuth } from "../context/AuthContext";
 import HRPanel from "../components/HRPanel";
 import SuperAdminPanel from "../components/SuperAdminPanel";
+import AttendanceTab from "../components/AttendanceTab";
+import PermissionsTab from "../components/PermissionsTab";
 
 export default function Dashboard() {
   const { user, logout } = useAuth();
@@ -139,7 +143,9 @@ export default function Dashboard() {
 
   const tabs = [
     { id: "wellness", label: "Wellness", icon: HeartPulse },
+    { id: "attendance", label: "Attendance", icon: Clock },
     { id: "leaves", label: "Leaves", icon: CalendarDays },
+    { id: "permissions", label: "Permissions", icon: Timer },
     { id: "awards", label: "Awards", icon: Award },
     ...(isHR ? [{ id: "hr", label: "HR Approvals", icon: ClipboardCheck }] : []),
   ];
@@ -369,6 +375,9 @@ export default function Dashboard() {
               </div>
             )}
 
+            {/* ATTENDANCE TAB */}
+            {tab === "attendance" && <AttendanceTab flash={flash} />}
+
             {/* LEAVES TAB */}
             {tab === "leaves" && (
               <div className="space-y-6">
@@ -522,6 +531,9 @@ export default function Dashboard() {
                 </div>
               </div>
             )}
+
+            {/* PERMISSIONS TAB */}
+            {tab === "permissions" && <PermissionsTab flash={flash} />}
 
             {/* AWARDS TAB */}
             {tab === "awards" && (
