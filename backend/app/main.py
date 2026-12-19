@@ -10,11 +10,15 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Tighten to deployed React URLs in production
+    allow_origins=[
+        "http://localhost:5173",
+        "https://employee-wellness-platform-iota.vercel.app",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 app.include_router(auth.router, prefix=settings.API_V1_STR)
 app.include_router(super_admin.router, prefix=settings.API_V1_STR)
