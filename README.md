@@ -4,6 +4,16 @@ A multi-tenant, role-based Employee Wellness and HR management SaaS platform bui
 
 ---
 
+## Live Deployment
+
+- **Frontend (Vercel):** https://employee-wellness-platform-iota.vercel.app
+- **Backend API (Render):** https://employee-wellness-platform-foi1.onrender.com
+- **API Docs (Swagger UI):** https://employee-wellness-platform-foi1.onrender.com/docs
+
+> **Note:** The backend runs on Render's free tier, so the first request after inactivity may take 30–50 seconds to wake up.
+
+---
+
 ## Key Features
 
 - **Strict Multi-Tenant Isolation:** Every database query and mutation is scoped by `company_id` extracted directly from verified JWT claims rather than client request payloads.
@@ -25,8 +35,9 @@ A multi-tenant, role-based Employee Wellness and HR management SaaS platform bui
 
 ## Tech Stack
 
-- **Backend:** FastAPI, SQLAlchemy 2.0, Alembic, Pydantic v2, JWT Auth, PostgreSQL (Neon)
+- **Backend:** FastAPI, SQLAlchemy 2.0, Alembic, Pydantic v2, Python 3.12, JWT Auth, PostgreSQL (Neon)
 - **Frontend:** React, Vite, Tailwind CSS v4, Axios, React Router, Lucide Icons
+- **Hosting:** Render (Backend), Vercel (Frontend)
 
 ---
 
@@ -70,8 +81,8 @@ alembic upgrade head
 uvicorn app.main:app --reload
 ```
 
-- API runs at: `[http://127.0.0.1:8000](http://127.0.0.1:8000)`
-- Interactive Swagger docs: `[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)`
+- API runs at: http://127.0.0.1:8000
+- Interactive Swagger docs: http://127.0.0.1:8000/docs
 
 ### 2. Frontend (React + Vite)
 
@@ -81,7 +92,7 @@ npm install
 npm run dev
 ```
 
-- App runs at: `http://localhost:5173`
+- App runs at: http://localhost:5173
 
 ---
 
@@ -96,7 +107,7 @@ API_V1_STR=/api/v1
 
 **Frontend (`frontend/.env` for production):**
 ```env
-VITE_API_URL=https://<your-backend-url>/api/v1
+VITE_API_URL=[https://employee-wellness-platform-foi1.onrender.com/api/v1](https://employee-wellness-platform-foi1.onrender.com/api/v1)
 ```
 
 ---
@@ -149,6 +160,6 @@ VITE_API_URL=https://<your-backend-url>/api/v1
 - [x] Wellness goals, daily logs, challenges & leaderboard
 - [x] Awards tiers, rules & granting
 - [x] React/Vite portals for Employee, HR Approvals & Super Admin
+- [x] Production deployment (Backend on Render, Frontend on Vercel)
+- [x] Lock down CORS origins for production domain
 - [ ] Attendance check-in/out & Permission request tabs in frontend
-- [ ] Production deployment (Backend on Render, Frontend on Vercel)
-- [ ] Lock down CORS origins for production domain
