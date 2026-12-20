@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
@@ -28,6 +28,7 @@ jobs:
           if [ ! -d "android" ]; then
             flutter create --platforms=android --org com.sandeep.wellness .
           fi
+          flutter pub add http shared_preferences
           flutter pub get
 
       - name: Build Release APK
