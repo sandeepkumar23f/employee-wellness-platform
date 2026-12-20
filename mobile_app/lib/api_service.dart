@@ -39,7 +39,7 @@ class ApiService {
     return false;
   }
 
-  static Future> _headers() async {
+    static dynamic _headers() async {
     final token = await getToken();
     return {
       'Content-Type': 'application/json',
@@ -60,3 +60,4 @@ class ApiService {
     );
   }
 }
+
