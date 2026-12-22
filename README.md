@@ -1,16 +1,39 @@
 # Employee Wellness & HR SaaS Platform
 
-A multi-tenant, role-based Employee Wellness and HR management SaaS platform built with **FastAPI**, **SQLAlchemy 2.0**, **Neon PostgreSQL**, and **React (Vite + Tailwind CSS)**.
+A multi-tenant, role-based Employee Wellness and HR management SaaS platform built with **FastAPI**, **SQLAlchemy 2.0**, **Neon PostgreSQL**, **React (Vite + Tailwind CSS)**, and **Flutter**.
 
 ---
 
-## Live Deployment
+## Live Deployment & Mobile APK
 
 - **Frontend (Vercel):** https://employee-wellness-platform-iota.vercel.app
 - **Backend API (Render):** https://employee-wellness-platform-foi1.onrender.com
 - **API Docs (Swagger UI):** https://employee-wellness-platform-foi1.onrender.com/docs
+- **Android Release APK (Google Drive):** https://drive.google.com/file/d/15ptboUsmYE0BhuwFOr-bq0OJnQV_oVST/view?usp=sharing
 
 > **Note:** The backend runs on Render's free tier, so the first request after inactivity may take 30–50 seconds to wake up.
+
+---
+
+## Screenshots
+
+### Web Portal
+| Login | Employee Dashboard |
+| :---: | :---: |
+| ![Login](screenshots/login.png) | ![Web Dashboard](screenshots/web_dashboard.png) |
+
+| Web Attendance | HR Leaves |
+| :---: | :---: |
+| ![Web Attendance](screenshots/web_attandence.png) | ![HR Leaves](screenshots/hr_leaves.png) |
+
+| HR Approvals | Super Admin Console |
+| :---: | :---: |
+| ![HR Approvals](screenshots/hr_approval.png) | ![Super Admin](screenshots/super_admin.png) |
+
+### Mobile App (Android APK)
+| Dashboard | Attendance | Awards |
+| :---: | :---: | :---: |
+| <img src="screenshots/dashboard.jpeg" width="240" alt="Mobile Dashboard" /> | <img src="screenshots/attandence.jpeg" width="240" alt="Mobile Attendance" /> | <img src="screenshots/awards.jpeg" width="240" alt="Mobile Awards" /> |
 
 ---
 
@@ -30,6 +53,8 @@ A multi-tenant, role-based Employee Wellness and HR management SaaS platform bui
   - HR/Manager award granting with duplicate-period protection.
 - **Super Admin Console:**
   - Manage registered tenant companies and toggle statuses (`active` / `suspended`) with audit logging.
+- **Flutter Mobile App:**
+  - Standalone Android APK connected directly to the live Render API with JWT session persistence (`shared_preferences`).
 
 ---
 
@@ -37,7 +62,8 @@ A multi-tenant, role-based Employee Wellness and HR management SaaS platform bui
 
 - **Backend:** FastAPI, SQLAlchemy 2.0, Alembic, Pydantic v2, Python 3.12, JWT Auth, PostgreSQL (Neon)
 - **Frontend:** React, Vite, Tailwind CSS v4, Axios, React Router, Lucide Icons
-- **Hosting:** Render (Backend), Vercel (Frontend)
+- **Mobile App:** Flutter (built via GitHub Actions), `http`, `shared_preferences`
+- **Hosting:** Render (Backend), Vercel (Frontend), Google Drive (Release APK)
 
 ---
 
@@ -63,6 +89,13 @@ employee-wellness-platform/
 │   │   ├── App.jsx
 │   │   └── index.css
 │   └── vite.config.js
+├── mobile_app/
+│   └── lib/
+│       ├── api_service.dart     # HTTP client & JWT token persistence
+│       └── screens/             # LoginScreen, HomeScreen
+├── screenshots/                 # Web and mobile app screenshots
+├── .github/workflows/
+│   └── build_apk.yml            # GitHub Actions CI workflow for release APK
 └── README.md
 ```
 
@@ -93,6 +126,12 @@ npm run dev
 ```
 
 - App runs at: http://localhost:5173
+
+### 3. Mobile App (Android APK)
+
+1. Download **`app-release.apk`** from the [Google Drive link](https://drive.google.com/file/d/15ptboUsmYE0BhuwFOr-bq0OJnQV_oVST/view?usp=sharing).
+2. Transfer/open it on an Android device and allow **Install from unknown sources** if prompted.
+3. Open the app and sign in using the seeded Employee credentials below (no local backend needed; it connects directly to Render).
 
 ---
 
@@ -152,6 +191,12 @@ VITE_API_URL=[https://employee-wellness-platform-foi1.onrender.com/api/v1](https
 
 ---
 
+## Testing
+
+- **Backend automated suite:** `pytest` — **15/15 tests passing** covering authentication, authorization, attendance, leaves, permissions, wellness, awards, and multi-tenant isolation.
+
+---
+
 ## Roadmap
 
 - [x] Multi-tenant PostgreSQL schema & Alembic migrations
@@ -160,6 +205,7 @@ VITE_API_URL=[https://employee-wellness-platform-foi1.onrender.com/api/v1](https
 - [x] Wellness goals, daily logs, challenges & leaderboard
 - [x] Awards tiers, rules & granting
 - [x] React/Vite portals for Employee, HR Approvals & Super Admin
+- [x] Flutter Android release APK built via GitHub Actions
 - [x] Production deployment (Backend on Render, Frontend on Vercel)
 - [x] Lock down CORS origins for production domain
 - [ ] Attendance check-in/out & Permission request tabs in frontend
