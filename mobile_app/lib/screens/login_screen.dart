@@ -20,16 +20,23 @@ class _LoginScreenState extends State<LoginScreen> {
       _loading = true;
       _error = null;
     });
-    final ok = await ApiService.login(_emailCtrl.text, _passCtrl.text);
-    if (!mounted) return;
-    setState(() => _loading = false);
-    if (ok) {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => const HomeScreen()),
-      );
-    } else {
-      setState(() => _error = 'Invalid email or password.');
+    try {
+      final ok = await ApiService.login(_emailCtrl.text, _passCtrl.text)
+          .timeout(const Duration(seconds: 60));
+      if (!mounted) return;
+      if (ok) {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (_) => const HomeScreen()),
+        );
+      } else {
+        setState(() => _error = 'Invalid email or password.');
+      }
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _error = 'Connection error: $e');
+    } finally {
+      if (mounted) setState(() => _loading = false);
     }
   }
 
